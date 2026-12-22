@@ -1,1422 +1,236 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Fahad Tariq — Full Stack Developer & Tech Lead</title>
-
-  <!-- Thumbnail / social preview -->
-  <meta property="og:title" content="Fahad Tariq — Full Stack Developer" />
-  <meta property="og:description" content="MERN | MEAN | Kotlin PWA | Cloud Solutions" />
-  <meta property="og:image" content="/assets/gt-only-logo.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="gt-only-logo.png" />
-
-  <!-- Fonts & Icons -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <style>
-    :root{
-      /* Enhanced Tech Theme with Golden Yellow */
-      --bg: #0a0a0f;
-      --card: #0d1117;
-      --accent-1: #00d4ff;           /* Cyber cyan */
-      --accent-2: #7b61ff;           /* Electric purple */
-      --accent-3: #00ff88;           /* Matrix green */
-      --accent-4: #ff4d8d;           /* Neon pink */
-      --gold: #ffd200;               /* Your golden yellow */
-      --muted: #8b949e;
-      --glass: rgba(255,255,255,0.03);
-      --glass-2: rgba(255,255,255,0.05);
-      --radius: 16px;
-      --text: #f0f6fc;
-      --success: #00ff88;
-      --terminal: #00ff88;
-      --gradient-primary: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      --gradient-secondary: linear-gradient(135deg, var(--accent-3), var(--accent-4));
-      --gradient-gold: linear-gradient(135deg, var(--gold), #ffed4e);
-      --gradient-terminal: linear-gradient(90deg, var(--accent-1), var(--gold));
-      --neon-glow: 0 0 15px rgba(0, 212, 255, 0.5);
-      --gold-glow: 0 0 20px rgba(255, 210, 0, 0.4);
-    }
-
-    /* Reset & Base */
-    *{box-sizing:border-box; margin:0; padding:0;}
-    html,body{
-      height:100%;
-      margin:0;
-      background: radial-gradient(ellipse at top, #0a0a0f 0%, #000 70%);
-      font-family:'Inter', system-ui, -apple-system, sans-serif;
-      color:var(--text);
-      overflow-x:hidden;
-    }
-
-    /* Golden Grid Background */
-    .matrix-bg{
-      position:fixed;
-      top:0;
-      left:0;
-      width:100%;
-      height:100%;
-      z-index:-1;
-      opacity:0.15;
-      background:
-        linear-gradient(90deg, transparent 49%, rgba(255,210,0,0.2) 50%, transparent 51%) 0 0 / 60px 60px,
-        linear-gradient(0deg, transparent 49%, rgba(255,210,0,0.1) 50%, transparent 51%) 0 0 / 60px 60px;
-      animation:matrix 30s linear infinite;
-    }
-
-    @keyframes matrix{
-      0%{transform:translateY(0) rotate(0deg);}
-      100%{transform:translateY(60px) rotate(0.5deg);}
-    }
-
-    /* Floating Golden Particles */
-    .gold-particles{
-      position:fixed;
-      top:0;
-      left:0;
-      width:100%;
-      height:100%;
-      pointer-events:none;
-      z-index:-1;
-    }
-
-    .gold-particle{
-      position:absolute;
-      background:var(--gold);
-      border-radius:50%;
-      opacity:0;
-      animation:float 20s infinite linear;
-    }
-
-    @keyframes float{
-      0%{transform:translateY(100vh) scale(0); opacity:0;}
-      10%{opacity:0.3;}
-      90%{opacity:0.3;}
-      100%{transform:translateY(-100px) scale(1); opacity:0;}
-    }
-
-    /* Container */
-    .wrap{
-      min-height:100vh;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:2rem;
-      position:relative;
-    }
-
-    /* Enhanced Tech Card */
-    .card{
-      width:450px;
-      border-radius:24px;
-      background:var(--card);
-      box-shadow:
-        0 25px 50px -12px rgba(0, 0, 0, 0.8),
-        0 0 0 1px rgba(0, 212, 255, 0.1),
-        0 0 0 2px rgba(255, 210, 0, 0.1),
-        0 0 50px rgba(0, 212, 255, 0.15),
-        inset 0 1px 0 rgba(255,255,255,0.1);
-      overflow:hidden;
-      position:relative;
-      backdrop-filter:blur(20px);
-      border:1px solid rgba(255,255,255,0.05);
-      transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
-      font-family:'Inter', sans-serif;
-      z-index:10;
-    }
-
-    .card::before{
-      content:'';
-      position:absolute;
-      inset:-2px;
-      background:linear-gradient(45deg, var(--accent-1), var(--gold), var(--accent-2));
-      border-radius:26px;
-      z-index:-1;
-      opacity:0.15;
-      filter:blur(20px);
-    }
-
-    /* Enhanced Terminal Header */
-    .terminal-header{
-      background:linear-gradient(135deg, #161b22, #0d1117);
-      padding:20px 24px;
-      border-bottom:1px solid rgba(255, 210, 0, 0.3);
-      position:relative;
-      display:flex;
-      align-items:center;
-      gap:12px;
-    }
-
-    .terminal-header::after{
-      content:'';
-      position:absolute;
-      bottom:0;
-      left:0;
-      right:0;
-      height:2px;
-      background:var(--gradient-gold);
-      box-shadow:var(--gold-glow);
-    }
-
-    .terminal-dots{
-      display:flex;
-      gap:8px;
-    }
-
-    .terminal-dot{
-      width:12px;
-      height:12px;
-      border-radius:50%;
-      transition:all 0.3s ease;
-    }
-
-    .terminal-dot:hover{
-      transform:scale(1.2);
-    }
-
-    .dot-red{background:#ff5f56;}
-    .dot-yellow{background:#ffbd2e;}
-    .dot-green{background:#27ca3f;}
-
-    .terminal-title{
-      font-family:'JetBrains Mono', monospace;
-      font-size:13px;
-      color:var(--muted);
-      letter-spacing:0.5px;
-      flex:1;
-    }
-
-    .terminal-title::before{
-      content:'$ ';
-      color:var(--gold);
-      font-weight:bold;
-    }
-
-    /* Enhanced Profile Section */
-    .profile-grid{
-      display:grid;
-      grid-template-columns:auto 1fr;
-      gap:24px;
-      padding:28px 24px;
-      align-items:center;
-      background:linear-gradient(180deg, rgba(0,212,255,0.02), transparent);
-      position:relative;
-    }
-
-    .profile-grid::before{
-      content:'';
-      position:absolute;
-      top:0;
-      left:24px;
-      right:24px;
-      height:1px;
-      background:linear-gradient(90deg, transparent, var(--gold), var(--accent-1), transparent);
-      opacity:0.5;
-    }
-
-    .gold-avatar{
-      width:130px;
-      height:130px;
-      border-radius:22px;
-      overflow:hidden;
-      position:relative;
-      border:3px solid transparent;
-      background:linear-gradient(var(--card), var(--card)) padding-box,
-                linear-gradient(45deg, var(--gold), var(--accent-1), var(--accent-2)) border-box;
-      box-shadow:0 0 30px rgba(255, 210, 0, 0.3),
-                 inset 0 0 20px rgba(255, 210, 0, 0.1);
-      animation:gold-pulse 4s ease-in-out infinite;
-    }
-
-    @keyframes gold-pulse{
-      0%,100%{box-shadow:0 0 20px rgba(255, 210, 0, 0.3);}
-      50%{box-shadow:0 0 40px rgba(255, 210, 0, 0.5);}
-    }
-
-    .gold-avatar img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      filter:brightness(1.1) contrast(1.1);
-    }
-
-    .gold-avatar::after{
-      content:'';
-      position:absolute;
-      top:0;
-      left:0;
-      right:0;
-      bottom:0;
-      background:linear-gradient(45deg, transparent 40%, rgba(255,210,0,0.2) 50%, transparent 60%);
-      animation:gold-scan 4s linear infinite;
-      mix-blend-mode:screen;
-    }
-
-    @keyframes gold-scan{
-      0%{transform:translateY(-100%) rotate(15deg);}
-      100%{transform:translateY(100%) rotate(15deg);}
-    }
-
-    .name{
-      font-size:30px;
-      font-weight:800;
-      background:var(--gradient-gold);
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-      background-clip:text;
-      margin-bottom:8px;
-      letter-spacing:-0.5px;
-      text-shadow:0 2px 10px rgba(255,210,0,0.2);
-    }
-
-    .role-terminal{
-      font-family:'JetBrains Mono', monospace;
-      font-size:14px;
-      color:var(--gold);
-      margin-bottom:12px;
-      min-height:24px;
-      display:flex;
-      align-items:center;
-      gap:8px;
-      font-weight:500;
-      justify-content: center;
-    }
-
-    .cursor{
-      animation:blink 1s infinite;
-      color:var(--gold);
-    }
-
-    @keyframes blink{
-      0%,50%{opacity:1;}
-      51%,100%{opacity:0;}
-    }
-
-    .tech-tags{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-      margin-bottom:12px;
-    }
-
-    .tech-tag{
-      background:rgba(255,210,0,0.1);
-      color:var(--gold);
-      padding:6px 12px;
-      border-radius:20px;
-      font-size:11px;
-      font-weight:600;
-      border:1px solid rgba(255,210,0,0.3);
-      transition:all 0.3s ease;
-    }
-
-    .tech-tag:hover{
-      background:rgba(255,210,0,0.2);
-      transform:translateY(-2px);
-      box-shadow:var(--gold-glow);
-    }
-
-    .bio{
-      font-size:13px;
-      color:var(--muted);
-      line-height:1.5;
-      margin-top:12px;
-    }
-
-    .bio strong{
-      color:var(--gold);
-    }
-
-    /* Tech Stack Section */
-    .tech-stack-section{
-      padding:0 24px 24px;
-    }
-
-    .section-title{
-      font-family:'JetBrains Mono', monospace;
-      color:var(--muted);
-      font-size:12px;
-      margin-bottom:20px;
-      display:flex;
-      align-items:center;
-      gap:10px;
-      text-transform:uppercase;
-      letter-spacing:1px;
-    }
-
-    .section-title::before{
-      content:'</>';
-      color:var(--gold);
-      font-weight:bold;
-    }
-
-    /* Tech Stack Grid with Your Technologies */
-    .stack-grid{
-      display:grid;
-      grid-template-columns:repeat(3, 1fr);
-      gap:14px;
-      margin-bottom:24px;
-    }
-
-    .stack-item{
-      background:rgba(255,255,255,0.02);
-      border:1px solid rgba(255,255,255,0.05);
-      border-radius:14px;
-      padding:16px 12px;
-      text-align:center;
-      transition:all 0.3s ease;
-      position:relative;
-      overflow:hidden;
-    }
-
-    .stack-item::before{
-      content:'';
-      position:absolute;
-      top:0;
-      left:0;
-      right:0;
-      height:3px;
-      background:var(--gradient-gold);
-      transform:scaleX(0);
-      transition:transform 0.3s ease;
-    }
-
-    .stack-item:hover{
-      transform:translateY(-4px);
-      background:rgba(255,210,0,0.05);
-      border-color:var(--gold);
-      box-shadow:var(--gold-glow);
-    }
-
-    .stack-item:hover::before{
-      transform:scaleX(1);
-    }
-
-    .stack-item i{
-      font-size:28px;
-      margin-bottom:10px;
-      display:block;
-    }
-
-    .stack-label{
-      font-size:12px;
-      color:var(--text);
-      font-weight:600;
-      margin-bottom:4px;
-    }
-
-    .stack-desc{
-      font-size:10px;
-      color:var(--muted);
-      opacity:0.8;
-    }
-
-    /* Color-coded tech items */
-    .mern{color:#00d4ff;}
-    .mern i{color:#00d4ff;}
-    
-    .mean{color:#ff4d8d;}
-    .mean i{color:#ff4d8d;}
-    
-    .frontend{color:#00ff88;}
-    .frontend i{color:#00ff88;}
-    
-    .kotlin{color:#7b61ff;}
-    .kotlin i{color:#7b61ff;}
-    
-    .sql{color:#ffd200;}
-    .sql i{color:#ffd200;}
-    
-    .postgres{color:#00bfff;}
-    .postgres i{color:#00bfff;}
-
-    /* Skills Progress */
-    .skills-progress{
-      display:grid;
-      gap:12px;
-    }
-
-    .skill-row{
-      display:flex;
-      align-items:center;
-      gap:12px;
-    }
-
-    .skill-name{
-      width:120px;
-      font-size:12px;
-      color:var(--muted);
-      font-family:'JetBrains Mono', monospace;
-    }
-
-    .progress-bar{
-      flex:1;
-      height:8px;
-      background:rgba(255,255,255,0.05);
-      border-radius:10px;
-      overflow:hidden;
-      position:relative;
-    }
-
-    .progress-fill{
-      height:100%;
-      background:var(--gradient-gold);
-      border-radius:10px;
-      width:0;
-      animation:progress-fill 1.5s ease-out forwards;
-      position:relative;
-      overflow:hidden;
-    }
-
-    .progress-fill::after{
-      content:'';
-      position:absolute;
-      top:0;
-      left:0;
-      right:0;
-      bottom:0;
-      background:linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-      animation:shimmer 2s infinite;
-    }
-
-    @keyframes progress-fill{
-      to{width:var(--progress);}
-    }
-
-    @keyframes shimmer{
-      0%{transform:translateX(-100%);}
-      100%{transform:translateX(100%);}
-    }
-
-    /* Enhanced Social Links Grid */
-    .social-grid{
-      padding:0 24px 24px;
-    }
-
-    .social-links {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-    gap: 12px;
-    }
-
-    .social-link{
-      background:rgba(255,255,255,0.02);
-      border:1px solid rgba(255,255,255,0.05);
-      border-radius:12px;
-      padding:16px;
-      text-align:center;
-      transition:all 0.3s ease;
-      position:relative;
-      text-decoration:none;
-      color:var(--text);
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      justify-content:center;
-      min-height:100px;
-    }
-
-    .social-link:hover{
-      background:rgba(255,210,0,0.05);
-      border-color:var(--gold);
-      transform:translateY(-2px);
-      box-shadow:var(--gold-glow);
-    }
-
-    .social-icon{
-      width:36px;
-      height:36px;
-      border-radius:10px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      margin-bottom:12px;
-      font-size:18px;
-      background:rgba(255,210,0,0.1);
-      color:var(--gold);
-      transition:all 0.3s ease;
-    }
-
-    .social-link:hover .social-icon{
-      transform:scale(1.1) rotate(5deg);
-      background:var(--gradient-gold);
-      color:#000;
-    }
-
-    .social-label{
-      font-size:11px;
-      color:var(--muted);
-      font-weight:600;
-      margin-bottom:4px;
-      text-transform:uppercase;
-      letter-spacing:0.5px;
-    }
-
-    .social-name{
-      font-size:10px;
-      color:var(--text);
-      opacity:0.9;
-      word-break:break-word;
-    }
-
-    /* Code Footer with Status */
-    .code-footer{
-      background:linear-gradient(90deg, rgba(0,0,0,0.3), transparent);
-      padding:18px 24px;
-      border-top:1px solid rgba(255,210,0,0.1);
-      font-family:'JetBrains Mono', monospace;
-      font-size:12px;
-      color:var(--muted);
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      position:relative;
-    }
-
-    .code-footer::before{
-      content:'';
-      position:absolute;
-      top:0;
-      left:0;
-      right:0;
-      height:1px;
-      background:var(--gradient-gold);
-      opacity:0.3;
-    }
-
-    .code-line{
-      display:flex;
-      align-items:center;
-      gap:8px;
-    }
-
-    .code-var{
-      color:var(--accent-1);
-    }
-
-    .code-value{
-      color:var(--gold);
-    }
-
-    .status-indicator{
-      display:flex;
-      align-items:center;
-      gap:8px;
-    }
-
-    .status-dot{
-      width:8px;
-      height:8px;
-      border-radius:50%;
-      background:var(--success);
-      animation:pulse 2s infinite;
-      position:relative;
-    }
-
-    .status-dot::after{
-      content:'';
-      position:absolute;
-      inset:-4px;
-      border-radius:50%;
-      background:var(--success);
-      opacity:0.3;
-      animation:pulse-ring 2s infinite;
-    }
-
-    @keyframes pulse{
-      0%,100%{opacity:1;}
-      50%{opacity:0.6;}
-    }
-
-    @keyframes pulse-ring{
-      0%{transform:scale(0.8); opacity:0.3;}
-      100%{transform:scale(1.5); opacity:0;}
-    }
-
-    .status-text{
-      font-size:11px;
-      color:var(--muted);
-    }
-
-    /* Responsive Design */
-    @media (max-width: 480px){
-      .wrap{padding:1rem;}
-      .card{width:100%;max-width:380px;}
-      .profile-grid{grid-template-columns:1fr;text-align:center;}
-      .gold-avatar{margin:0 auto;}
-      .stack-grid{grid-template-columns:repeat(2, 1fr);}
-      .social-links{grid-template-columns:repeat(2, 1fr);}
-      .code-footer{flex-direction:column;gap:12px;align-items:flex-start;}
-    }
-
-    /* Accessibility */
-    a:focus-visible{
-      outline:2px solid var(--gold);
-      outline-offset:2px;
-      border-radius:8px;
-    }
-
-    /* Print Styles */
-    @media print{
-      .matrix-bg, .gold-particles{display:none;}
-      .card{box-shadow:none;border:2px solid #000;}
-      .gold-avatar{border:2px solid #000;}
-    }
-    /* Color-coded tech items */
-    .mongo{color:#10aa50;}
-    .mongo i{color:#10aa50;}
-
-    .mern{color:#00d4ff;}
-    .mern i{color:#00d4ff;}
-
-    .mean{color:#ff4d8d;}
-    .mean i{color:#ff4d8d;}
-
-    .frontend{color:#e34c26;}
-    .frontend i{color:#f06529;}
-
-    .kotlin{color:#7b61ff;}
-    .kotlin i{color:#7b61ff;}
-
-    .sql{color:#ffd200;}
-    .sql i{color:#ffd200;}
-
-    .postgres{color:#00bfff;}
-    .postgres i{color:#00bfff;}
-
-    .cloudbase{color:#ff9500;}
-    .cloudbase i{color:#ff9500;}
-
-    .cloud{color:#9d4edd;}
-    .cloud i{color:#9d4edd;}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fahad Tariq | From idea to delivered</title>
+<link rel="icon" href="gt-only-logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 16px/1.6 'Bricolage Grotesque',system-ui,sans-serif;background:#fff;color:#000}
+.w{max-width:1040px;margin:auto;padding:0 22px}
+a{color:inherit}
+:focus-visible{outline:3px solid #777;outline-offset:3px}
+#bar{position:fixed;top:0;left:0;height:4px;background:#000;width:0;z-index:5}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:22px;font-weight:600}
+nav a{text-decoration:none;margin-left:18px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;min-height:86vh;padding-block:40px}
+h1{font-size:clamp(44px,7vw,82px);line-height:.98;letter-spacing:-.03em}
+.hero p{margin:18px 0;color:#555;max-width:30em;font-size:18px}
+.b{display:inline-block;font-family:inherit;font-weight:600;font-size:15px;border:1.5px solid #000;border-radius:40px;padding:11px 22px;background:#fff;color:#000;cursor:pointer;text-decoration:none;transition:.2s}
+.b:hover,.b.on,.b.k{background:#000;color:#fff}
+.b.k:hover{background:#444}
+#stage{position:relative;aspect-ratio:1;background:#f4f4f4;border-radius:22px;overflow:hidden}
+#stage i{position:absolute;border-radius:6px;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+input[type=range]{width:100%;accent-color:#000;margin-top:16px;cursor:grab}
+#state{font-weight:700;text-align:center}
+section{padding-block:72px}
+h2{font-size:clamp(30px,4.5vw,48px);line-height:1.1;margin-bottom:28px;letter-spacing:-.02em}
+.row{border-top:1px solid #ccc}
+.row summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 10px;font-size:clamp(20px,3vw,30px);font-weight:700;transition:.25s}
+.row summary::after{content:'+';transition:.25s}
+.row[open] summary::after{transform:rotate(45deg)}
+.row summary:hover{background:#000;color:#fff;padding-inline:22px}
+.row p,.row ul{padding:16px 10px 24px;color:#555;list-style-position:inside}
+.row small{font-size:14px;font-weight:400;margin-left:auto;align-self:center}
+.build{background:#f4f4f4;border-radius:28px;padding:36px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 24px}
+#brief{background:#fff;border-radius:16px;padding:22px;font-size:21px;margin-bottom:18px}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+#step{font-size:clamp(22px,3vw,32px);max-width:26em;min-height:3.2em}
+.me{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.me img{width:180px;height:220px;object-fit:cover;filter:grayscale(1);border-radius:100px}
+.me div{flex:1;min-width:240px}
+footer{background:#000;color:#fff;padding:70px 0 40px}
+footer .links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px}
+footer .b{border-color:#fff}
+.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.work article{border:1.5px solid #ddd;border-radius:20px;padding:24px;transition:.25s}
+.work article:hover{background:#000;color:#fff;border-color:#000;transform:translateY(-5px)}
+.work small{color:#888}.work h3{font-size:24px;line-height:1.2;margin:28px 0 8px}
+.work [hidden]{display:none}
+.brand img{height:28px;vertical-align:middle;margin-right:8px}
+.photo{position:relative;width:132px;height:132px;border-radius:50%;border:2px dashed #999;display:grid;place-items:center;color:#777;font-size:13px;overflow:hidden;margin-bottom:22px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:.3s}
+.photo:hover img{filter:none}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:1.5px solid #ddd;border-radius:22px;padding:24px;min-width:0}
+.box>p{color:#666;margin-bottom:14px}.wide{grid-column:1/-1}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.board>div{background:#f4f4f4;border-radius:14px;padding:10px;min-height:210px}
+.board button{display:block;width:100%;margin-top:8px;padding:10px 4px;border:1px solid #000;border-radius:10px;background:#fff;color:#000;font:inherit;font-size:13px;cursor:pointer;overflow-wrap:anywhere}
+.board>div:last-child button{background:#000;color:#fff}
+.meter{height:8px;background:#eee;border-radius:8px;margin:14px 0 6px}.meter i{display:block;height:100%;width:0;background:#000;border-radius:8px;transition:.4s}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tabs .b{padding:7px 14px;font-size:13px}
+.screen{background:#f4f4f4;border-radius:14px;padding:18px;min-height:130px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:right;padding:6px 0;border-bottom:1px solid #ddd}th:first-child,td:first-child{text-align:left}
+@media(max-width:760px){.lab{grid-template-columns:1fr}.box{padding:16px}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.build{padding:22px}.row small{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{#lab,.photo span{display:none}.work [hidden]{display:block}.work article{padding:8px;break-inside:avoid}.work h3{margin:0;font-size:15px}#filter{display:none}nav,#bar,.play,.build,#howto,.b{display:none}.hero{display:block;min-height:0}section{padding-block:14px}h1{font-size:40px}h2{font-size:22px;margin-bottom:8px}.row summary{font-size:15px;padding:6px 0}.row p,.row ul{padding:0 0 6px}footer{background:none;color:#000;padding:10px 0}}
+</style>
 </head>
 <body>
-  <!-- Animated Golden Grid -->
-  <div class="matrix-bg"></div>
-  
-  <!-- Floating Particles -->
-  <div class="gold-particles" id="particles"></div>
-  
-  <div class="wrap">
-    <article class="card" role="article" aria-label="Tech business card for Fahad Tariq">
-      <!-- Terminal Header -->
-      <header class="terminal-header">
-        <div class="terminal-dots">
-          <div class="terminal-dot dot-red"></div>
-          <div class="terminal-dot dot-yellow"></div>
-          <div class="terminal-dot dot-green"></div>
-        </div>
+<div id="bar"></div>
+<nav class="w"><span class="brand"><img src="gt-only-logo.png" alt="" onerror="this.remove()">Fahad Tariq</span><span><a href="#work">Work</a><a href="#lab">Try it</a><a href="#services">Services</a><a href="#career">Career</a><a href="#build">Start a project</a></span></nav>
 
-      </header>
-
-      <!-- Enhanced Profile with Golden Accents -->
-      <section class="profile-grid">
-        <div class="gold-avatar" aria-hidden>
-          <img src="fahad-tariq.png" alt="Fahad Tariq - Full Stack Developer" loading="lazy">
-        </div>
-        <div>
-          <div class="name">Fahad Tariq</div>
-          <div class="role-terminal">
-            <span id="typingRole">Full Stack Developer</span>
-            <span class="cursor">█</span>
-          </div>
-          
-          <div class="tech-tags">
-            <span class="tech-tag">MERN Stack</span>
-            <span class="tech-tag">MEAN Stack</span>
-            <span class="tech-tag">Kotlin PWA Apps</span>
-            <span class="tech-tag">MongoDB</span>
-            <span class="tech-tag">SQL/PostgreSQL</span>
-            <span class="tech-tag">Cloud Native</span>
-          </div>
-          
-          <p class="bio">
-            Building <strong>scalable applications</strong> with modern stacks. 
-            Specialized in <strong>MERN/MEAN</strong>, <strong>Kotlin PWAs</strong>, 
-            and <strong>database solutions</strong>. Currently expanding expertise 
-            in cloud architectures.
-          </p>
-        </div>
-      </section>
-
-        <!-- Tech Stack Section -->
-        <div class="tech-stack-section">
-        <div class="section-title">Tech Stack Mastery</div>
-        
-        <div class="stack-grid">
-            <!-- MongoDB -->
-            <div class="stack-item mongo" data-progress="95">
-            <i class="fas fa-database"></i>
-            <div class="stack-label">MongoDB</div>
-            <div class="stack-desc">NoSQL Database</div>
-            </div>
-            
-            <!-- MERN Stack -->
-            <div class="stack-item mern" data-progress="95">
-            <i class="fab fa-node-js"></i>
-            <div class="stack-label">MERN Stack</div>
-            <div class="stack-desc">MongoDB, Express, React, Node.js</div>
-            </div>
-            
-            <!-- MEAN Stack -->
-            <div class="stack-item mean" data-progress="90">
-            <i class="fab fa-angular"></i>
-            <div class="stack-label">MEAN Stack</div>
-            <div class="stack-desc">MongoDB, Express, Angular, Node.js</div>
-            </div>
-            
-            <!-- Frontend -->
-            <div class="stack-item frontend" data-progress="98">
-            <i class="fab fa-html5"></i>
-            <div class="stack-label">Frontend Trio</div>
-            <div class="stack-desc">HTML5, CSS3, JavaScript ES6+</div>
-            </div>
-            
-            <!-- Kotlin PWA -->
-            <div class="stack-item kotlin" data-progress="85">
-            <i class="fas fa-mobile-alt"></i>
-            <div class="stack-label">Kotlin PWA</div>
-            <div class="stack-desc">Progressive Web Apps</div>
-            </div>
-            
-            <!-- SQL -->
-            <div class="stack-item sql" data-progress="92">
-            <i class="fas fa-database"></i>
-            <div class="stack-label">SQL Databases</div>
-            <div class="stack-desc">MySQL, SQL Server</div>
-            </div>
-            
-            <!-- PostgreSQL -->
-            <div class="stack-item postgres" data-progress="88">
-            <i class="fas fa-database"></i>
-            <div class="stack-label">PostgreSQL</div>
-            <div class="stack-desc">Advanced Database</div>
-            </div>
-            
-            <!-- Cloudbase Database -->
-            <div class="stack-item cloudbase" data-progress="90">
-            <i class="fas fa-cloud"></i>
-            <div class="stack-label">Cloudbase DB</div>
-            <div class="stack-desc">Firebase, AWS, Azure</div>
-            </div>
-            
-            <!-- Cloud Solutions -->
-            <div class="stack-item cloud" data-progress="87">
-            <i class="fas fa-server"></i>
-            <div class="stack-label">Cloud Solutions</div>
-            <div class="stack-desc">AWS, Azure, GCP</div>
-            </div>
-        </div>
-
-        <!-- Updated Skills Progress Visualization -->
-        <div class="skills-progress">
-            <div class="skill-row">
-            <div class="skill-name">MONGODB</div>
-            <div class="progress-bar">
-                <div class="progress-fill" style="--progress:95%"></div>
-            </div>
-            </div>
-            
-            <div class="skill-row">
-            <div class="skill-name">CLOUDBASE DB</div>
-            <div class="progress-bar">
-                <div class="progress-fill" style="--progress:90%"></div>
-            </div>
-            </div>
-            
-            <div class="skill-row">
-            <div class="skill-name">REACT/ANGULAR</div>
-            <div class="progress-bar">
-                <div class="progress-fill" style="--progress:96%"></div>
-            </div>
-            </div>
-            
-            <div class="skill-row">
-            <div class="skill-name">NODE.JS</div>
-            <div class="progress-bar">
-                <div class="progress-fill" style="--progress:94%"></div>
-            </div>
-            </div>
-            
-            <div class="skill-row">
-            <div class="skill-name">SQL/POSTGRES</div>
-            <div class="progress-bar">
-                <div class="progress-fill" style="--progress:90%"></div>
-            </div>
-            </div>
-            
-            <div class="skill-row">
-            <div class="skill-name">KOTLIN PWA</div>
-            <div class="progress-bar">
-                <div class="progress-fill" style="--progress:85%"></div>
-            </div>
-            </div>
-        </div>
-        </div>
-
-      <!-- Complete Social Links Grid -->
-      <div class="social-grid">
-        <div class="section-title">Connect & Collaborate</div>
-        
-        <div class="social-links">
-          <!-- Primary Contacts -->
-          <a href="https://github.com/thegrotech" target="_blank" class="social-link" aria-label="GitHub Profile">
-            <div class="social-icon">
-              <i class="fab fa-github"></i>
-            </div>
-            <div class="social-label">GitHub</div>
-            <div class="social-name">@thegrotech</div>
-          </a>
-          
-          <a href="https://www.linkedin.com/in/fahad-tariq-54a0b5134/" target="_blank" class="social-link" aria-label="LinkedIn Profile">
-            <div class="social-icon">
-              <i class="fab fa-linkedin-in"></i>
-            </div>
-            <div class="social-label">LinkedIn</div>
-            <div class="social-name">Fahad Tariq</div>
-          </a>
-          
-          <a href="https://thegrotech.com/" target="_blank" class="social-link" aria-label="Website">
-            <div class="social-icon">
-              <i class="fas fa-globe"></i>
-            </div>
-            <div class="social-label">Website</div>
-            <div class="social-name">thegrotech.com</div>
-          </a>
-          
-          <a href="mailto:thegrotech@gmail.com" class="social-link" aria-label="Email">
-            <div class="social-icon">
-              <i class="fas fa-envelope"></i>
-            </div>
-            <div class="social-label">Email</div>
-            <div class="social-name">thegrotech@gmail.com</div>
-          </a>
-          
-          <!-- Secondary Contacts -->
-          <a href="tel:+923462994190" class="social-link" aria-label="Phone">
-            <div class="social-icon">
-              <i class="fas fa-phone"></i>
-            </div>
-            <div class="social-label">Phone</div>
-            <div class="social-name">+92 346 2994190</div>
-          </a>
-          
-          <a href="https://wa.me/923180033899" target="_blank" class="social-link" aria-label="WhatsApp">
-            <div class="social-icon">
-              <i class="fab fa-whatsapp"></i>
-            </div>
-            <div class="social-label">WhatsApp</div>
-            <div class="social-name">+92 318 0033899</div>
-          </a>
-          
-          <a href="https://www.fiverr.com/fahadtariq254?public_mode=true" target="_blank" class="social-link" aria-label="Fiverr Profile">
-            <div class="social-icon">
-              <i class="fas fa-briefcase"></i>
-            </div>
-            <div class="social-label">Fiverr</div>
-            <div class="social-name">fahadtariq254</div>
-          </a>
-          
-          <a href="https://maps.app.goo.gl/uPrkjmcAA9RaAkS48" target="_blank" class="social-link" aria-label="Google Maps Location">
-            <div class="social-icon">
-              <i class="fas fa-map-marker-alt"></i>
-            </div>
-            <div class="social-label">Location</div>
-            <div class="social-name">GroTech HQ</div>
-          </a>
-          
-          <!-- Social Media -->
-          <a href="https://www.facebook.com/profile.php?id=61575887168649" target="_blank" class="social-link" aria-label="Facebook">
-            <div class="social-icon">
-              <i class="fab fa-facebook-f"></i>
-            </div>
-            <div class="social-label">Facebook</div>
-            <div class="social-name">GroTech Solutions</div>
-          </a>
-          
-          <a href="https://x.com/GroTech234718" target="_blank" class="social-link" aria-label="Twitter/X">
-            <div class="social-icon">
-              <i class="fab fa-twitter"></i>
-            </div>
-            <div class="social-label">Twitter/X</div>
-            <div class="social-name">@GroTech234718</div>
-          </a>
-          
-          <a href="https://www.instagram.com/thegrotech.sol/" target="_blank" class="social-link" aria-label="Instagram">
-            <div class="social-icon">
-              <i class="fab fa-instagram"></i>
-            </div>
-            <div class="social-label">Instagram</div>
-            <div class="social-name">@thegrotech.sol</div>
-          </a>
-          
-          <!-- vCard Download -->
-          <a href="#" class="social-link" id="vcardDownload" aria-label="Download vCard">
-            <div class="social-icon">
-              <i class="fas fa-download"></i>
-            </div>
-            <div class="social-label">vCard</div>
-            <div class="social-name">Save Contact</div>
-          </a>
-            <!-- PDF Download -->
-            <a href="fahad-business-card.pdf" class="social-link" id="pdfDownload" aria-label="Download Business Card PDF" download style="flex: 1;">
-                <div class="social-icon">
-                <i class="fas fa-file-pdf"></i>
-                </div>
-                <div class="social-label">PDF</div>
-                <div class="social-name">Business Card</div>
-            </a>
-        </div>
-      </div>
-
-      <!-- Enhanced Code Footer -->
-      <footer class="code-footer">
-        <div class="status-indicator">
-          <div class="status-dot"></div>
-          <span class="status-text">AVAILABLE FOR PROJECTS</span>
-        </div>
-      </footer>
-    </article>
+<header class="w hero">
+  <div>
+    <div class="photo"><span>Your photo</span><img src="fahad-tariq.png" alt="Fahad Tariq" onerror="this.remove()"></div>
+    <h1>Messy idea in. Working product out.</h1>
+    <p>I’m Fahad, a project manager at GroTech Solutions in Karachi. I turn business needs into websites, apps and campaigns. Drag the slider to see.</p>
+    <a class="b k" href="#build">Start your project</a>
+    <button class="b" onclick="print()">Save résumé as PDF</button>
   </div>
+  <div class="play">
+    <div id="stage" aria-hidden="true"></div>
+    <input type="range" id="r" min="0" max="100" value="0" aria-label="Turn the idea into a website">
+    <p id="state">Just an idea</p>
+  </div>
+</header>
+
+<section class="w" id="work">
+  <h2>Things I’ve built</h2>
+  <div class="chips" id="filter"><button class="b on" data-f="">All</button><button class="b" data-f="p">Business systems</button><button class="b" data-f="w">Websites</button><button class="b" data-f="g">Search growth</button></div>
+  <div class="work">
+    <article data-t="p"><small>Product</small><h3>Traverse</h3><p>A platform that runs the internal work of travel agencies.</p></article>
+    <article data-t="p"><small>Product</small><h3>Double-entry accounting system</h3><p>Bookkeeping for small and medium service-based businesses.</p></article>
+    <article data-t="p"><small>Contribution</small><h3>Retail ERP</h3><p>Contributed to the ERP of an electronic appliance dealer.</p></article>
+    <article data-t="g"><small>Growth</small><h3>SEO, GEO and AEO</h3><p>Deep hands-on work to get businesses found on search engines, AI assistants and answer results.</p></article>
+    <article data-t="w"><small>With my associate</small><h3>Travel agency websites</h3><p>Online presence for travel businesses.</p></article>
+    <article data-t="w"><small>With my associate</small><h3>Healthcare websites</h3><p>Physiotherapy, dental and doctor clinics, including appointment systems.</p></article>
+    <article data-t="w"><small>With my associate</small><h3>E-commerce stores</h3><p>Online shops for a range of businesses.</p></article>
+  </div>
+</section>
+
+<section class="w" id="lab">
+  <h2>Try how I think</h2>
+  <div class="lab">
+    <div class="box wide">
+      <h3>Run a project</h3><p>Tap a task to move it forward.</p>
+      <div class="board"><div><b>To do</b></div><div><b>Doing</b></div><div><b>Done</b></div></div>
+      <div class="meter"><i id="fill"></i></div><p id="done" aria-live="polite"></p>
+    </div>
+    <div class="box">
+      <h3>Get found: SEO, GEO, AEO</h3><p>One sample business, three ways to be discovered.</p>
+      <div class="tabs" id="seo"></div><div class="screen" id="screen" aria-live="polite"></div>
+    </div>
+    <div class="box">
+      <h3>Books that balance</h3><p>Record a sample transaction, double-entry style.</p>
+      <div class="tabs" id="tx"></div>
+      <table><thead><tr><th>Account</th><th>Debit</th><th>Credit</th></tr></thead><tbody id="led"></tbody><tfoot id="tot"></tfoot></table>
+    </div>
+  </div>
+</section>
+
+<section class="w" id="services">
+  <h2>What do you need?</h2>
+  <details class="row" open><summary>Websites and web apps</summary><p>Business sites and progressive web apps built around what your customers need to do. MERN, MEAN, Kotlin, HTML, CSS, JavaScript.</p></details>
+  <details class="row"><summary>Custom business applications</summary><p>Tools that simplify daily operations. MongoDB, PostgreSQL, MySQL, SQL Server, Firebase, AWS, Azure, GCP.</p></details>
+  <details class="row"><summary>UI and UX design</summary><p>Clear screens and user journeys, planned before development starts.</p></details>
+  <details class="row"><summary>SEO, GEO, AEO and digital marketing</summary><p>A stronger online presence that helps the right people find you.</p></details>
+</section>
+
+<section class="w" id="howto">
+  <h2>How we’ll work</h2>
+  <div class="steps"></div>
+  <p id="step" aria-live="polite"></p>
+</section>
+
+<section class="w" id="build">
+  <div class="build">
+    <h2>Build your brief in three taps</h2>
+    <b>I need</b><div class="chips" data-k="0"></div>
+    <b>For my</b><div class="chips" data-k="1"></div>
+    <b>Starting</b><div class="chips" data-k="2"></div>
+    <p id="brief" aria-live="polite"></p>
+    <a class="b k" id="send" target="_blank">Send on WhatsApp</a>
+    <a class="b" id="mail">Send by email</a>
+  </div>
+</section>
+
+<section class="w" id="career">
+  <div class="me">
+    <div><h2>The road here</h2><p>Operations, accounts, teaching and technology. Tap a role for details.</p></div>
+  </div>
+  <details class="row" open><summary>Project Manager, GroTech<small>2017 – now</small></summary><ul><li>Define scope, timelines and priorities</li><li>Coordinate software, design and marketing teams</li><li>Manage clients, budgets and risks</li></ul></details>
+  <details class="row"><summary>Operations Manager, Trip Again<small>Dec 2022 – Jun 2026</small></summary><p>December 2022 to June 2026. Led travel operations, supplier negotiations, team training and booking-system integration.</p></details>
+  <details class="row"><summary>Account Administrative Executive, Trip Again<small>Dec 2021 – Jun 2026</small></summary><p>December 2021 to June 2026. Ledgers, receivables, payables, expense reports and client liaison.</p></details>
+  <details class="row"><summary>Office Administrator, Blitz Solutions<small>2020 – 2021</small></summary><p>September 2020 to June 2021. Administrative and financial support for the strategic planning team.</p></details>
+  <details class="row"><summary>ICT Instructor, The Academy<small>2020</small></summary><p>February to September 2020. Introduced online learning management during COVID-19.</p></details>
+  <details class="row"><summary>Earlier roles<small>2015 – 2020</small></summary><p>Academic Administrator, Professional’s Inn Coaching Institute (2017 to 2020). Management Trainee, A.S Elevators (2015 to 2016).</p></details>
+  <details class="row"><summary>Education and certifications</summary><p>BBA, Iqra University (2016 to 2019). Intermediate Pre-Medical, Guards Public College (2011 to 2013). Data Science & Analytics, Strategic Planning in the AI Age, Unique Value Proposition, Claude Code 101, Claude Platform 101.</p></details>
+</section>
+
+<footer>
+  <div class="w">
+    <h2>Let’s build yours.</h2>
+    <a class="b" href="tel:+923462994190">+92 346 2994190</a>
+    <a class="b" href="mailto:thegrotech@gmail.com">thegrotech@gmail.com</a>
+    <div class="links">
+      <a href="https://wa.me/923180033899">WhatsApp +92 318 0033899</a>
+      <a href="fahad-business-card.pdf" download>Business card (PDF)</a>
+      <a href="https://thegrotech.com/">thegrotech.com</a>
+      <a href="https://www.linkedin.com/in/fahad-tariq-54a0b5134/">LinkedIn</a>
+      <a href="https://github.com/thegrotech">GitHub</a>
+      <a href="https://www.fiverr.com/fahadtariq254?public_mode=true">Fiverr</a>
+      <a href="https://maps.app.goo.gl/uPrkjmcAA9RaAkS48">Office map</a>
+      <a href="https://www.instagram.com/thegrotech.sol/">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61575887168649">Facebook</a>
+      <a href="https://x.com/GroTech234718">X</a>
+    </div>
+  </div>
+</footer>
 
 <script>
-  // Initialize everything when DOM loads
-  document.addEventListener('DOMContentLoaded', () => {
-    // Initialize all features
-    createParticles();
-    initTypingAnimation();
-    animateTechStack();
-    setupVCardDownload();
-    setupPDFDownload();
-    initScrollAnimations();
-    setupCopyToClipboard();
-    
-    // Network status
-    updateNetworkStatus();
-    window.addEventListener('online', updateNetworkStatus);
-    window.addEventListener('offline', updateNetworkStatus);
-    
-    // Card hover effect
-    initCardHover();
-    
-    // Keyboard shortcuts
-    setupKeyboardShortcuts();
-    
-    // Performance optimization
-    optimizePerformance();
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// finished layout: [x, y, width, height, grey] in %
+const L=[[6,6,18,5,0],[60,7,9,3,170],[72,7,9,3,170],[84,7,10,3,0],[6,18,52,8,0],[6,28,40,8,0],[6,40,44,3,150],[6,45,36,3,150],[6,52,20,7,0],[62,18,32,41,200],[6,66,27,19,220],[36.5,66,27,19,220],[67,66,27,19,220],[6,89,88,5,0]];
+const blocks=L.map((b,i)=>{const e=document.createElement('i');$('#stage').append(e);return{e,b,x:(i*37+11)%80,y:(i*53+7)%82,a:(i*71)%140-70}});
+function draw(){
+  const t=$('#r').value/100, m=(a,b)=>a+(b-a)*t;
+  blocks.forEach(({e,b,x,y,a})=>{
+    Object.assign(e.style,{left:m(x,b[0])+'%',top:m(y,b[1])+'%',width:m(12,b[2])+'%',height:m(12,b[3])+'%',background:`rgb(${b[4]},${b[4]},${b[4]})`,transform:`rotate(${m(a,0)}deg)`});
   });
+  $('#state').textContent=t<.05?'Just an idea':t<.4?'Gathering requirements':t<.75?'Designing':t<1?'Building':'Delivered ✓';
+}
+$('#r').oninput=draw; draw();
 
-  // ========== PARTICLE SYSTEM ==========
-  function createParticles() {
-    const particlesContainer = document.getElementById('particles');
-    if (!particlesContainer) return;
-    
-    const particleCount = 30;
-    
-    for (let i = 0; i < particleCount; i++) {
-      const particle = document.createElement('div');
-      particle.className = 'gold-particle';
-      
-      // Random properties
-      const size = Math.random() * 4 + 1;
-      const left = Math.random() * 100;
-      const delay = Math.random() * 20;
-      const duration = Math.random() * 10 + 15;
-      
-      particle.style.width = `${size}px`;
-      particle.style.height = `${size}px`;
-      particle.style.left = `${left}vw`;
-      particle.style.animationDelay = `${delay}s`;
-      particle.style.animationDuration = `${duration}s`;
-      
-      particlesContainer.appendChild(particle);
-    }
-  }
+const S=[['Understand','We talk about your goals and I gather the requirements.'],['Plan','You get a clear scope, deliverables and timeline.'],['Build','I coordinate design and development and keep you updated.'],['Deliver','We check everything against the scope and hand it over.']];
+S.forEach(([n,d],i)=>{const b=document.createElement('button');b.className='b';b.textContent=(i+1)+'. '+n;b.onclick=()=>{$$('.steps .b').forEach(x=>x.classList.toggle('on',x===b));$('#step').textContent=d};$('.steps').append(b)});
+$('.steps .b').click();
 
-  // ========== TYPING ANIMATION ==========
-  function initTypingAnimation() {
-    const roleElement = document.getElementById('typingRole');
-    if (!roleElement) return;
-    
-    const roles = [
-      "Full Stack Developer",
-      "MERN Stack Developer", 
-      "MEAN Stack Developer",
-      "Kotlin PWA Developer",
-      "Backend Developer",
-      "Frontend Specialist",
-      "Tech Lead"
-    ];
-    
-    let roleIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let isPaused = false;
+const O=[['a website','an online store','a business system','SEO / GEO / AEO','a web app','a UI/UX design','digital marketing'],['new business','shop','company','personal brand'],['right away','this month','when we’re ready']], pick=[0,0,0];
+function brief(){
+  const t=`Hi Fahad, I need ${O[0][pick[0]]} for my ${O[1][pick[1]]}, starting ${O[2][pick[2]]}.`;
+  $('#brief').textContent=t;
+  $('#send').href='https://wa.me/923180033899?text='+encodeURIComponent(t);
+  $('#mail').href='mailto:thegrotech@gmail.com?subject=Project%20enquiry&body='+encodeURIComponent(t);
+}
+$$('.chips[data-k]').forEach(c=>O[c.dataset.k].forEach((o,i)=>{const b=document.createElement('button');b.className='b'+(i?'':' on');b.textContent=o;b.onclick=()=>{pick[c.dataset.k]=i;[...c.children].forEach(x=>x.classList.toggle('on',x===b));brief()};c.append(b)}));
+brief();
 
-    function type() {
-      const currentRole = roles[roleIndex];
-      
-      if (isPaused) {
-        setTimeout(() => {
-          isPaused = false;
-          isDeleting = true;
-          type();
-        }, 2000);
-        return;
-      }
+$$('#filter .b').forEach(b=>b.onclick=()=>{$$('#filter .b').forEach(x=>x.classList.toggle('on',x===b));$$('.work article').forEach(c=>c.hidden=!!b.dataset.f&&c.dataset.t!==b.dataset.f)});
+const cols=$$('.board>div');
+['Requirements','Wireframes','Development','Testing','Launch'].forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{const i=cols.indexOf(b.parentNode);cols[(i+1)%3].append(b);count()};cols[0].append(b)});
+function count(){const n=cols[2].querySelectorAll('button').length;$('#fill').style.width=n*20+'%';$('#done').textContent=n===5?'Project delivered ✓':n+' of 5 tasks done'}
+count();
 
-      if (!isDeleting) {
-        roleElement.textContent = currentRole.substring(0, charIndex + 1);
-        charIndex++;
-        
-        if (charIndex === currentRole.length) {
-          isPaused = true;
-        }
-      } else {
-        roleElement.textContent = currentRole.substring(0, charIndex - 1);
-        charIndex--;
-        
-        if (charIndex === 0) {
-          isDeleting = false;
-          roleIndex = (roleIndex + 1) % roles.length;
-          roleElement.style.color = 'var(--gold)';
-          setTimeout(() => {
-            roleElement.style.color = '';
-          }, 500);
-        }
-      }
+function tabs(id,items,pickFn){items.forEach(([n,v])=>{const b=document.createElement('button');b.className='b';b.textContent=n;b.onclick=()=>{[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));pickFn(v)};$(id).append(b)})}
+tabs('#seo',[['SEO','<small>Search result</small><br><b><u>Sample Travel Co. | Umrah packages in Karachi</u></b><br>Clear titles, fast pages and useful content help a business rank.'],['GEO','<small>AI assistant answer</small><br>“For Umrah packages in Karachi, one option is <b>Sample Travel Co.</b>”<br>Consistent, credible facts help AI tools mention you.'],['AEO','<small>Direct answer</small><br><b>What does an Umrah package include?</b><br>Usually visa, flights, hotel and transport. Short, direct answers can be picked up.']],v=>$('#screen').innerHTML=v);
+$('#seo .b').click();
 
-      const speed = isDeleting ? 40 : 80 + Math.random() * 40;
-      setTimeout(type, speed);
-    }
+let led=[];
+function book(){$('#led').innerHTML=led.map(([a,d,c])=>`<tr><td>${a}</td><td>${d?d.toLocaleString():''}</td><td>${c?c.toLocaleString():''}</td></tr>`).join('');
+const d=led.reduce((t,r)=>t+r[1],0),c=led.reduce((t,r)=>t+r[2],0);$('#tot').innerHTML=`<tr><th>${d===c?'Balanced ✓':'Check entries'}</th><th>${d.toLocaleString()}</th><th>${c.toLocaleString()}</th></tr>`}
+const add=(dr,cr,x)=>{led=led.concat([[dr,x,0],[cr,0,x]]).slice(-6);book()};
+tabs('#tx',[['Send invoice',['Receivable','Service revenue',50000]],['Get paid',['Cash','Receivable',50000]],['Pay rent',['Rent expense','Cash',20000]]],v=>add(...v));
+book();
 
-    setTimeout(type, 1500);
-  }
-
-  // ========== TECH STACK ANIMATION ==========
-  function animateTechStack() {
-    const stackItems = document.querySelectorAll('.stack-item');
-    
-    stackItems.forEach((item, index) => {
-      setTimeout(() => {
-        item.style.transform = 'translateY(0)';
-        item.style.opacity = '1';
-      }, index * 100);
-      
-      // Add hover effect with progress display
-      item.addEventListener('mouseenter', function() {
-        const progress = this.getAttribute('data-progress');
-        const label = this.querySelector('.stack-label');
-        if (!label) return;
-        
-        const originalText = label.textContent;
-        label.textContent = `${progress}% Mastery`;
-        
-        setTimeout(() => {
-          label.textContent = originalText;
-        }, 1000);
-      });
-    });
-  }
-
-  // ========== VCARD GENERATION ==========
-  function generateVCard() {
-    const vCard = `BEGIN:VCARD
-VERSION:3.0
-FN:Fahad Tariq
-TITLE:Full Stack Developer
-ORG:GroTech Solutions
-TEL;TYPE=CELL,VOICE:+923462994190
-TEL;TYPE=CELL,VOICE:+923180033899
-EMAIL;TYPE=WORK:thegrotech@gmail.com
-URL:https://thegrotech.com
-URL;TYPE=LinkedIn:https://www.linkedin.com/in/fahad-tariq-54a0b5134/
-URL;TYPE=GitHub:https://github.com/thegrotech
-URL;TYPE=Fiverr:https://www.fiverr.com/fahadtariq254
-NOTE:Specialized in MERN/MEAN Stacks, Kotlin PWA, SQL/PostgreSQL.
-X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/profile.php?id=61575887168649
-X-SOCIALPROFILE;TYPE=twitter:https://x.com/GroTech234718
-X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/thegrotech.sol/
-END:VCARD`;
-
-    return vCard;
-  }
-
-  function setupVCardDownload() {
-    const vcardLink = document.getElementById('vcardDownload');
-    if (!vcardLink) return;
-    
-    vcardLink.addEventListener('click', function(e) {
-      e.preventDefault();
-      
-      const vCardData = generateVCard();
-      const blob = new Blob([vCardData], { type: 'text/vcard' });
-      const url = URL.createObjectURL(blob);
-      
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Fahad_Tariq_GroTech_Solutions.vcf';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      
-      // Clean up
-      setTimeout(() => {
-        URL.revokeObjectURL(url);
-      }, 100);
-      
-      // Visual feedback
-      const icon = this.querySelector('.social-icon i');
-      if (!icon) return;
-      
-      const originalIcon = icon.className;
-      icon.className = 'fas fa-check';
-      
-      setTimeout(() => {
-        icon.className = originalIcon;
-      }, 2000);
-    });
-  }
-
-  // ========== PDF DOWNLOAD ==========
-  function setupPDFDownload() {
-    const pdfLink = document.getElementById('pdfDownload');
-    if (!pdfLink) return;
-    
-    pdfLink.addEventListener('click', function(e) {
-      // Only prevent default if we need to show loading state
-      if (this.getAttribute('href') === '#' || !this.getAttribute('href').includes('.pdf')) {
-        e.preventDefault();
-        showPDFStatus(this, 'error', 'PDF coming soon');
-        return;
-      }
-      
-      // Show loading state
-      showPDFStatus(this, 'loading', 'Downloading...');
-      
-      // Simulate download completion
-      setTimeout(() => {
-        showPDFStatus(this, 'success', 'Downloaded!');
-        
-        // Reset after success
-        setTimeout(() => {
-          showPDFStatus(this, 'reset');
-        }, 1500);
-      }, 2000);
-    });
-    
-    function showPDFStatus(element, status, message = '') {
-      const icon = element.querySelector('.social-icon i');
-      const label = element.querySelector('.social-label');
-      const name = element.querySelector('.social-name');
-      
-      if (!icon || !label || !name) return;
-      
-      const originalIcon = icon.className;
-      const originalLabel = label.textContent;
-      const originalName = name.textContent;
-      
-      switch(status) {
-        case 'loading':
-          icon.className = 'fas fa-spinner fa-spin';
-          label.textContent = 'Downloading...';
-          name.textContent = 'Please wait';
-          element.dataset.originalIcon = originalIcon;
-          element.dataset.originalLabel = originalLabel;
-          element.dataset.originalName = originalName;
-          break;
-          
-        case 'success':
-          icon.className = 'fas fa-check';
-          label.textContent = 'Downloaded!';
-          name.textContent = 'Success';
-          break;
-          
-        case 'error':
-          icon.className = 'fas fa-exclamation-circle';
-          label.textContent = 'Coming Soon';
-          name.textContent = 'Check back later';
-          setTimeout(() => {
-            icon.className = element.dataset.originalIcon || originalIcon;
-            label.textContent = element.dataset.originalLabel || originalLabel;
-            name.textContent = element.dataset.originalName || originalName;
-          }, 2000);
-          break;
-          
-        case 'reset':
-          icon.className = element.dataset.originalIcon || originalIcon;
-          label.textContent = element.dataset.originalLabel || originalLabel;
-          name.textContent = element.dataset.originalName || originalName;
-          break;
-      }
-    }
-  }
-
-  // ========== SCROLL ANIMATIONS ==========
-  function initScrollAnimations() {
-    const progressBars = document.querySelectorAll('.progress-fill');
-    if (progressBars.length === 0) return;
-    
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.animationPlayState = 'running';
-        }
-      });
-    }, { threshold: 0.5 });
-    
-    progressBars.forEach(bar => {
-      bar.style.animationPlayState = 'paused';
-      observer.observe(bar);
-    });
-  }
-
-  // ========== NETWORK STATUS ==========
-  function updateNetworkStatus() {
-    const statusDot = document.querySelector('.status-dot');
-    const statusText = document.querySelector('.status-text');
-    
-    if (!statusDot || !statusText) return;
-    
-    if (navigator.onLine) {
-      statusDot.style.background = 'var(--success)';
-      statusText.textContent = 'AVAILABLE FOR PROJECTS';
-    } else {
-      statusDot.style.background = '#ff4d8d';
-      statusText.textContent = 'OFFLINE - CHECK BACK SOON';
-    }
-  }
-
-  // ========== COPY TO CLIPBOARD ==========
-  function setupCopyToClipboard() {
-    const contactElements = document.querySelectorAll('.social-name');
-    
-    contactElements.forEach(element => {
-      element.style.cursor = 'pointer';
-      element.title = 'Click to copy';
-      
-      element.addEventListener('click', function(e) {
-        e.stopPropagation();
-        
-        const text = this.textContent;
-        if (!text || text === 'Copied!') return;
-        
-        navigator.clipboard.writeText(text).then(() => {
-          const originalText = this.textContent;
-          const originalColor = this.style.color;
-          
-          this.textContent = 'Copied!';
-          this.style.color = 'var(--gold)';
-          
-          setTimeout(() => {
-            this.textContent = originalText;
-            this.style.color = originalColor;
-          }, 1500);
-        }).catch(err => {
-          console.error('Failed to copy:', err);
-        });
-      });
-    });
-  }
-
-  // ========== CARD HOVER EFFECT ==========
-  function initCardHover() {
-    const card = document.querySelector('.card');
-    if (!card) return;
-    
-    card.addEventListener('mouseenter', () => {
-      card.style.transform = 'translateY(-10px) scale(1.02)';
-    });
-    
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'translateY(0) scale(1)';
-    });
-  }
-
-  // ========== KEYBOARD SHORTCUTS ==========
-  function setupKeyboardShortcuts() {
-    document.addEventListener('keydown', (e) => {
-      // Ctrl+C to copy email
-      if (e.ctrlKey && e.key === 'c') {
-        e.preventDefault();
-        navigator.clipboard.writeText('thegrotech@gmail.com').then(() => {
-          const emailLinks = document.querySelectorAll('[href^="mailto"]');
-          emailLinks.forEach(link => {
-            link.style.boxShadow = '0 0 20px var(--gold)';
-            setTimeout(() => {
-              link.style.boxShadow = '';
-            }, 1000);
-          });
-        });
-      }
-      
-      // Ctrl+P to print
-      if (e.ctrlKey && e.key === 'p') {
-        e.preventDefault();
-        window.print();
-      }
-      
-      // Esc to reset animations
-      if (e.key === 'Escape') {
-        document.querySelectorAll('.social-link').forEach(link => {
-          const icon = link.querySelector('.social-icon i');
-          const label = link.querySelector('.social-label');
-          const name = link.querySelector('.social-name');
-          
-          if (link.dataset.originalIcon) {
-            icon.className = link.dataset.originalIcon;
-            label.textContent = link.dataset.originalLabel;
-            name.textContent = link.dataset.originalName;
-          }
-        });
-      }
-    });
-  }
-
-  // ========== PERFORMANCE OPTIMIZATION ==========
-  function optimizePerformance() {
-    // Lazy load images
-    const images = document.querySelectorAll('img');
-    images.forEach(img => {
-      img.loading = 'lazy';
-    });
-    
-    // Debounce scroll events
-    let scrollTimeout;
-    window.addEventListener('scroll', () => {
-      clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(() => {
-        // Performance cleanup on scroll end
-      }, 100);
-    });
-  }
-
-  // ========== ERROR HANDLING ==========
-  window.addEventListener('error', function(e) {
-    console.error('Script error:', e.error);
-    // You can add error reporting here
-  });
-
-  // ========== PERFORMANCE MONITORING (Optional) ==========
-  if ('PerformanceObserver' in window) {
-    try {
-      const observer = new PerformanceObserver((list) => {
-        for (const entry of list.getEntries()) {
-          if (entry.duration > 1000) {
-            console.warn(`Slow loading: ${entry.name} took ${entry.duration}ms`);
-          }
-        }
-      });
-      
-      observer.observe({ entryTypes: ['resource', 'paint', 'largest-contentful-paint'] });
-    } catch (e) {
-      // Silently fail if PerformanceObserver isn't supported
-    }
-  }
+addEventListener('scroll',()=>$('#bar').style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%');
+addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
 </script>
 </body>
 </html>
